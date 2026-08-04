@@ -1,0 +1,27 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: backend
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["backend:8080"]
+        labels:
+          app: backend
+
+  - job_name: redis
+    static_configs:
+      - targets: ["redis-exporter:9121"]
+        labels:
+          app: redis
+
+  - job_name: livekit
+    static_configs:
+      - targets: ["livekit:6789"]
+        labels:
+          app: livekit
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
