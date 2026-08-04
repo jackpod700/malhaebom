@@ -54,6 +54,8 @@ services:
           node_ip: ${LIVEKIT_NODE_IP:-127.0.0.1}
         room:
           enable_remote_unmute: true
+        prometheus:
+          port: 6789
         keys:
           ${LIVEKIT_API_KEY:-devkey}: ${LIVEKIT_API_SECRET:-dev-secret-please-change-1234567890}
 
